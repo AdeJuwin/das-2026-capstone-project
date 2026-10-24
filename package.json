@@ -1,0 +1,21 @@
+{
+  "name": "das-2026-capstone-project",
+  "version": "1.0.0",
+  "description": "DAS Incubator",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "demo": "node scripts/demo.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AdeJuwin/das-2026-capstone-project.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/AdeJuwin/das-2026-capstone-project/issues"
+  },
+  "homepage": "https://github.com/AdeJuwin/das-2026-capstone-project#readme"
+}
