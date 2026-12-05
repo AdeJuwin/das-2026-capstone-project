@@ -1,6 +1,7 @@
 import {Queue} from  './waitlistQueue.js';
 import { newId, referenceId } from './ids.js';
 import { DomainError } from './errors.js';
+import { summarizeEvent } from './eventSearch.js';
 
 
 export function createStore(){
@@ -83,6 +84,24 @@ export function addTiers(store, eventId, {name, priceCents, capacity}){
     event.tierIds.push(tier.id);
     return tier;
 }
+
+// with this an organizer can publish an event, but only if it has at least one ticket tier. from the store of events, i.e an event can be created and not yet published.
+export function publishEvent(store, eventId){
+    const event = store.events.get(eventId);
+    if (event.tierIds.length === 0){
+        throw new DomainError('INVALID_STATE', 'Cannot publish an event with no ticket tiers');
+    }
+    event.status = 'published';
+    return event;
+}
+
+//what the public event list is built from, the summariseEvent function is used here
+export function listEventSummaries(store, {publihsedOnly = true} = {}){
+    return [...store.events.values()]
+    .filter((event) => !publihsedOnly || event.status === 'published')
+    .map((event) => summarizeEvent(event, event.tierIds.map((tierId) => store.tiers.get(tierId))));
+}
+
 
 //handling the seats remaining in each tiers
 export function seatsLeft(tier){
